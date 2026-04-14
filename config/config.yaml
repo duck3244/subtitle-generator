@@ -1,0 +1,70 @@
+# AI Subtitle Generator Configuration
+
+# YouTube Download
+download:
+  output_dir: "temp"
+  format: "bestaudio/best"
+  max_duration_minutes: 180
+  cookies_file: null               # path to cookies.txt for authenticated downloads
+
+# ASR (Speech-to-Text)
+asr:
+  model_size: "large-v3-turbo"
+  device: "cuda"
+  compute_type: "int8"
+  language: null                   # null = auto-detect
+  beam_size: 5
+  vad_filter: true
+  vad_min_silence_ms: 500
+  word_timestamps: true
+  language_confidence_threshold: 0.5  # warn when auto-detect is less certain
+  hallucination_filter: true          # drop common silence-induced hallucinations
+
+# Translation
+translation:
+  device: "cuda"
+  max_length: 512
+  batch_size: 32
+
+# Speaker Diarization
+diarization:
+  model: "speechbrain/spkrec-ecapa-voxceleb"
+  device: "cuda"
+  num_speakers: null
+  min_segment_duration: 0.3
+  window_duration: 1.5
+  step_duration: 0.75
+
+# Audio Preprocessing
+preprocessing:
+  sample_rate: 16000
+  channels: 1
+
+# GPU Management
+gpu:
+  max_vram_usage: 0.85
+
+# Export
+export:
+  output_dir: "output"
+  srt_mode: "bilingual"            # original, translated, bilingual
+
+# Upload limits (Streamlit UI). Must match .streamlit/config.toml maxUploadSize.
+upload:
+  max_mb: 500
+
+# Logging
+logging:
+  redact_pii: true
+  level: "INFO"
+  log_dir: "logs"
+  max_bytes: 5242880               # 5 MB per log file
+  backup_count: 3
+
+# Reproducibility
+reproducibility:
+  seed: null                       # set an integer to make runs deterministic
+
+# Runtime guards
+runtime:
+  min_free_disk_mb: 1024           # refuse to start if free space below this

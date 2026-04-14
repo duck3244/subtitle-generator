@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:03,500
+Hello, welcome to this video.
+
+2
+00:00:03,500 --> 00:00:07,200
+Today we will talk about AI.

@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "title": "librispeech_sample",
+    "source": "upload",
+    "duration": 5.855
+  },
+  "segments": [
+    {
+      "start": 0.18,
+      "end": 5.24,
+      "speaker": "SPEAKER_00",
+      "text": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+      "translated_text": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel."
+    }
+  ]
+}
